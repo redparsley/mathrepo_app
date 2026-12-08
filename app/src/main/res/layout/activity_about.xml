@@ -1,0 +1,56 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" android:fillViewport="true"
+    android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/math_screen_padding">
+        <com.google.android.material.button.MaterialButton android:id="@+id/back"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/back" android:textColor="@color/math_text"
+            app:icon="@drawable/ic_back" app:iconTint="@color/math_text" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/math_text" android:layout_marginTop="12dp" android:textSize="24sp" android:textStyle="bold" android:text="@string/about_author" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:orientation="horizontal">
+            <ImageView android:layout_width="0dp" android:layout_height="154dp" android:layout_weight="1"
+                android:padding="26dp" android:background="@drawable/bg_answer" android:src="@drawable/ic_author_avatar"
+                android:scaleType="fitCenter" android:contentDescription="@string/author_avatar" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/math_text" android:textSize="18sp" android:textStyle="bold" android:text="@string/author_handle" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/math_text" android:layout_marginTop="8dp" android:textSize="16sp" android:text="@string/author_name" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/math_text" android:layout_marginTop="8dp" android:textSize="16sp" android:text="@string/author_group" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/math_text" android:layout_marginTop="24dp" android:textSize="24sp" android:textStyle="bold" android:text="@string/about_app" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/about_project_label" android:textColor="@color/math_text" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp"
+                android:layout_weight="1" android:text="@string/about_project" android:textColor="@color/math_text" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/about_subject_label" android:textColor="@color/math_text" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp"
+                android:layout_weight="1" android:text="@string/about_subject" android:textColor="@color/math_text" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/about_version_label" android:textColor="@color/math_text" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp"
+                android:layout_weight="1" android:text="@string/about_version" android:textColor="@color/math_text" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/about_supervisor_label" android:textColor="@color/math_text" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp"
+                android:layout_weight="1" android:text="@string/about_supervisor" android:textColor="@color/math_text" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
