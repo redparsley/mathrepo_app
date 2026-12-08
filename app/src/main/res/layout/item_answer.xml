@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="72dp" android:layout_marginBottom="12dp" android:paddingHorizontal="14dp"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:background="@drawable/bg_answer" android:foreground="?attr/selectableItemBackground"
+    android:clickable="true" android:focusable="true">
+    <TextView android:id="@+id/letter"
+        android:layout_width="46dp" android:layout_height="40dp" android:gravity="center"
+        android:importantForAccessibility="no" android:textSize="16sp" android:textStyle="bold"
+        android:textColor="@color/math_on_accent" android:background="@drawable/bg_answer_letter" />
+    <com.example.mathrepo.ui.FormulaView android:id="@+id/formula"
+        android:layout_width="0dp" android:layout_height="64dp" android:layout_weight="1"
+        android:importantForAccessibility="noHideDescendants" android:layout_marginStart="14dp" />
+    <ImageView android:id="@+id/mark" android:layout_width="25dp" android:layout_height="25dp"
+        android:layout_marginStart="4dp" android:visibility="invisible" android:importantForAccessibility="no" />
+</LinearLayout>

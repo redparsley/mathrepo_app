@@ -1,0 +1,41 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="@dimen/math_screen_padding">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <com.google.android.material.button.MaterialButton android:id="@+id/back"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
+                android:text="@string/back" android:textColor="@color/math_text"
+                app:icon="@drawable/ic_back" app:iconTint="@color/math_text" />
+            <TextView android:id="@+id/questionNumber" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:textSize="16sp" android:textColor="@color/math_text"
+                android:gravity="end" />
+        </LinearLayout>
+        <TextView android:id="@+id/loadingMessage" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="24dp"
+            android:accessibilityLiveRegion="polite" android:textColor="@color/math_text" android:text="@string/questions_loading" />
+        <LinearLayout android:id="@+id/questionContent" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="84dp"
+                android:layout_marginTop="16dp" android:background="@drawable/bg_answer"
+                android:paddingHorizontal="14dp">
+                <com.example.mathrepo.ui.FormulaView android:id="@+id/questionFormula"
+                    android:layout_width="match_parent" android:layout_height="match_parent" />
+            </FrameLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="26dp" android:layout_marginBottom="14dp"
+                android:gravity="center" android:text="@string/choose_answer" android:textColor="@color/math_text" />
+            <include android:id="@+id/answer1" layout="@layout/item_answer" />
+            <include android:id="@+id/answer2" layout="@layout/item_answer" />
+            <include android:id="@+id/answer3" layout="@layout/item_answer" />
+            <include android:id="@+id/answer4" layout="@layout/item_answer" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/next"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:minHeight="48dp" android:layout_gravity="center" android:layout_marginTop="8dp"
+                android:textColor="@color/math_text" android:text="@string/next_question" android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="questions_loading">загружаем задания…</string>
+    <string name="questions_unavailable">Не удалось открыть задания этой темы.</string>
+    <string name="answer_description">%1$s. %2$s</string>
+    <string name="answer_result_description">%1$s. %2$s</string>
+    <string-array name="answer_letters" translatable="false">
+        <item>a</item><item>b</item><item>c</item><item>d</item>
+    </string-array>
+</resources>
