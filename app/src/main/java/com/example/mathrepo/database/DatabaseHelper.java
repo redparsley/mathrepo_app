@@ -35,6 +35,7 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase db) {
         // SQLiteOpenHelper wraps onCreate in a transaction.
         runSqlAsset(db, "database/schema.sql");
+        runSqlAsset(db, "database/seed.sql");
     }
 
     @Override
