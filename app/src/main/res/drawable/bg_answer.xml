@@ -1,0 +1,4 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/math_card" />
+    <corners android:radius="@dimen/math_card_radius" />
+</shape>
