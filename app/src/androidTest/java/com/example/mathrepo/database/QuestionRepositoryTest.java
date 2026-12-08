@@ -60,9 +60,11 @@ public class QuestionRepositoryTest {
             assertEquals(4, availableTopics);
             assertEquals(12, questions);
             assertNotNull(repository.getQuestionById(1));
+            assertEquals("\\log_{5}(20 - x) = 2", repository.getQuestionById(1).getExpression());
+            assertEquals("\\text{решений нет}", repository.getAnswersByQuestion(1).get(0).getText());
             assertNull(repository.getQuestionById(-1));
             assertTrue(repository.getAnswersByQuestion(-1).isEmpty());
-            assertEquals("x = −5", repository.getAnswersByQuestion(1).get(2).getText());
+            assertEquals("x = -5", repository.getAnswersByQuestion(1).get(2).getText());
             assertTrue(repository.getAnswersByQuestion(1).get(2).isCorrect());
         }
     }

@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
 
 public final class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "mathrepo.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     private final Context context;
 
@@ -40,6 +40,10 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        if (oldVersion == 1 && newVersion == 2) {
+            runSqlAsset(db, "database/migrate_v1_to_v2.sql");
+            return;
+        }
         throw new SQLiteException("No migration from " + oldVersion + " to " + newVersion);
     }
 
