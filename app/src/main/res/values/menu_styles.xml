@@ -1,0 +1,8 @@
+<resources>
+    <style name="Mathrepo.MenuTile" parent="Mathrepo.CardText">
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingVertical">8dp</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+</resources>

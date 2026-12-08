@@ -1,28 +1,78 @@
 package com.example.mathrepo;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+import com.example.mathrepo.data.QuestionRepository;
+import com.example.mathrepo.database.DatabaseHelper;
 import com.example.mathrepo.databinding.ActivityMainBinding;
+import com.example.mathrepo.model.Topic;
+import com.example.mathrepo.ui.ScreenInsets;
 
-public class MainActivity extends AppCompatActivity {
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public final class MainActivity extends AppCompatActivity {
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private ActivityMainBinding binding;
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        ScreenInsets.apply(this, binding.getRoot());
+        binding.about.setOnClickListener(v -> startActivity(new Intent(this, AboutActivity.class)));
+        binding.logarithms.setEnabled(false);
+        binding.powers.setEnabled(false);
+        binding.trigonometry.setEnabled(false);
+        binding.quadratics.setEnabled(false);
+        worker.execute(this::loadTopics);
+    }
+
+    private void loadTopics() {
+        try (DatabaseHelper helper = new DatabaseHelper(getApplicationContext())) {
+            List<Topic> topics = new QuestionRepository(helper).getTopics();
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                binding.menuError.setVisibility(topics.isEmpty() ? View.VISIBLE : View.GONE);
+                for (Topic topic : topics) bindTopic(topic);
+            });
+        } catch (RuntimeException error) {
+            Log.e("Mathrepo", "Could not read the topics", error);
+            runOnUiThread(() -> {
+                if (!isFinishing() && !isDestroyed()) binding.menuError.setVisibility(View.VISIBLE);
+            });
+        }
+    }
+
+    private void bindTopic(Topic topic) {
+        TextView tile;
+        switch (topic.getId()) {
+            case 1: tile = binding.logarithms; break;
+            case 2: tile = binding.powers; break;
+            case 3: tile = binding.trigonometry; break;
+            case 4: tile = binding.quadratics; break;
+            case 5: tile = binding.geometry; break;
+            default: return;
+        }
+        tile.setEnabled(topic.isAvailable());
+        if (!topic.isAvailable()) return;
+        tile.setFocusable(true);
+        tile.setOnClickListener(v -> {
+            Intent intent = new Intent(this, TaskActivity.class);
+            intent.putExtra(TaskActivity.EXTRA_TOPIC_ID, topic.getId());
+            startActivity(intent);
         });
+    }
+
+    @Override protected void onDestroy() {
+        worker.shutdownNow();
+        super.onDestroy();
     }
 }
