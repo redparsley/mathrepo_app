@@ -1,0 +1,15 @@
+<resources>
+    <color name="math_screen">#24292F</color>
+    <color name="math_card">#757F8C</color>
+    <color name="math_text">#F5F5F5</color>
+    <color name="math_on_card">#101010</color>
+    <color name="math_accent">#9AABBD</color>
+    <color name="math_disabled">#363C43</color>
+    <color name="math_correct">#788F7C</color>
+    <color name="math_correct_mark">#507357</color>
+    <color name="math_wrong">#AE4352</color>
+    <color name="math_wrong_mark">#971E30</color>
+    <color name="math_on_accent">#151515</color>
+    <color name="math_on_correct">#101010</color>
+    <color name="math_on_wrong">#FFFFFF</color>
+</resources>

@@ -1,3 +1,22 @@
 <resources>
     <string name="app_name">mathrepo</string>
+    <string name="welcome_title">добро пожаловать</string>
+    <string name="welcome_subtitle">что повторим сегодня?</string>
+    <string name="choose_topic">выбери тему:</string>
+    <string name="topic_logarithms">логарифмы</string>
+    <string name="topic_powers">степени</string>
+    <string name="topic_trigonometry">тригонометрия</string>
+    <string name="topic_quadratics">квадратные уравнения</string>
+    <string name="topic_geometry">геометрия</string>
+    <string name="topic_geometry_locked">геометрия, пока недоступна</string>
+    <string name="topic_coming_soon">скоро…</string>
+    <string name="about_app">о приложении</string>
+    <string name="about_author">об авторе</string>
+    <string name="back">назад</string>
+    <string name="question_number">задание %1$d</string>
+    <string name="choose_answer">Выбери верный вариант ответа:</string>
+    <string name="next_question">к следующему</string>
+    <string name="return_to_topics">к выбору темы</string>
+    <string name="correct_answer">Верный ответ</string>
+    <string name="wrong_answer">Неверный ответ</string>
 </resources>
