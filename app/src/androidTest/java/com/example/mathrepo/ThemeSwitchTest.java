@@ -8,6 +8,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static org.junit.Assert.assertEquals;
 
 import android.content.Context;
+import android.os.SystemClock;
 
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.test.core.app.ActivityScenario;
@@ -56,8 +57,19 @@ public final class ThemeSwitchTest {
     }
 
     private static void assertTheme(ActivityScenario<MainActivity> menu, boolean dark) {
-        onView(withId(R.id.themeToggle)).check(matches(withContentDescription(
-                dark ? R.string.enable_light_theme : R.string.enable_dark_theme)));
-        menu.onActivity(activity -> assertEquals(dark, ThemePreference.isDark(activity)));
+        long deadline = SystemClock.uptimeMillis() + 8000;
+        AssertionError last = null;
+        do {
+            try {
+                onView(withId(R.id.themeToggle)).check(matches(withContentDescription(
+                        dark ? R.string.enable_light_theme : R.string.enable_dark_theme)));
+                menu.onActivity(activity -> assertEquals(dark, ThemePreference.isDark(activity)));
+                return;
+            } catch (AssertionError pendingRecreation) {
+                last = pendingRecreation;
+                SystemClock.sleep(120);
+            }
+        } while (SystemClock.uptimeMillis() < deadline);
+        throw new AssertionError("Activity did not reach the requested theme", last);
     }
 }
