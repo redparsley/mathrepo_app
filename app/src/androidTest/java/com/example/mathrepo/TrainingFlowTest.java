@@ -69,8 +69,11 @@ public final class TrainingFlowTest {
     public void aboutDisplaysCreditsAndGoesBackToMenu() {
         try (ActivityScenario<MainActivity> menu = ActivityScenario.launch(MainActivity.class)) {
             onView(withId(R.id.about)).perform(scrollTo(), click());
-            onView(withId(R.id.projectDescription))
-                    .check(matches(withText(R.string.about_project_description)));
+            onView(withId(R.id.authorPhoto)).check(matches(isDisplayed()));
+            onView(withId(R.id.about_project_value)).check(matches(withText(R.string.about_project_value)));
+            onView(withId(R.id.about_course_value)).check(matches(withText(R.string.about_course_value)));
+            onView(withId(R.id.about_version)).check(matches(withText(R.string.about_version)));
+            onView(withId(R.id.about_supervisor_value)).check(matches(withText(R.string.about_supervisor_value)));
             onView(withId(R.id.back)).perform(scrollTo(), click());
             onView(withId(R.id.logarithms)).check(matches(isDisplayed()));
         }

@@ -1,9 +1,15 @@
 <resources>
     <string name="author_handle" translatable="false">\@redparsley</string>
-    <string name="author_name">Пилипенко Анастасия</string>
+    <string name="author_surname">пилипенко</string>
+    <string name="author_first_name">анастасия</string>
     <string name="author_group">408ИС-23</string>
-    <string name="author_avatar">Аватар автора</string>
-    <string name="about_project_description">Индивидуальный проект на тему «Математический тренажёр» по дисциплине «МДК.01.03. Разработка мобильных приложений». Проект подготовила студентка Пилипенко Анастасия, группа 408ИС-23. Руководитель проекта — Кусков Федор Витальевич.</string>
-    <string name="about_version_label">версия приложения</string>
+    <string name="author_avatar">Фото автора</string>
+    <string name="about_project_label">индивидуальный\nпроект на тему</string>
+    <string name="about_project_value">математический\nтренажёр</string>
+    <string name="about_course_label">дисциплина</string>
+    <string name="about_course_value">МДК.01.03.\nразработка мобильных приложений</string>
+    <string name="about_version_label">версия\nприложения</string>
     <string name="about_version" translatable="false">v. 1.01</string>
+    <string name="about_supervisor_label">руководитель</string>
+    <string name="about_supervisor_value">Кусков Федор Витальевич</string>
 </resources>

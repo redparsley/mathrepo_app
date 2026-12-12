@@ -9,31 +9,65 @@
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:minHeight="48dp" android:text="@string/back" android:textColor="@color/math_text"
-            app:icon="@drawable/ic_back" app:iconTint="@color/math_text" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/math_text" android:layout_marginTop="12dp" android:textSize="24sp" android:textStyle="bold" android:text="@string/about_author" />
+            app:icon="@drawable/ic_back" app:iconTint="@color/math_text" app:iconSize="24dp"
+            app:iconPadding="0dp" />
+        <TextView style="@style/Mathrepo.AboutHeading" android:layout_marginTop="12dp"
+            android:text="@string/about_author" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" android:orientation="horizontal">
-            <ImageView android:layout_width="0dp" android:layout_height="154dp" android:layout_weight="1"
-                android:padding="26dp" android:background="@drawable/bg_answer" android:src="@drawable/ic_author_avatar"
-                android:scaleType="fitCenter" android:contentDescription="@string/author_avatar" />
+            android:layout_marginTop="12dp" android:orientation="horizontal" android:baselineAligned="false">
+            <ImageView android:id="@+id/authorPhoto" android:layout_width="0dp" android:layout_height="208dp"
+                android:layout_weight="56" android:src="@drawable/mathrepo_author_photo"
+                android:scaleType="centerCrop" android:contentDescription="@string/author_avatar" />
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/math_text" android:textSize="18sp" android:textStyle="bold" android:text="@string/author_handle" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/math_text" android:layout_marginTop="8dp" android:textSize="16sp" android:text="@string/author_name" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/math_text" android:layout_marginTop="8dp" android:textSize="16sp" android:text="@string/author_group" />
+                android:layout_marginStart="14dp" android:layout_weight="44" android:orientation="vertical">
+                <TextView style="@style/Mathrepo.AboutText" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:maxLines="1" android:textSize="21sp"
+                    android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp"
+                    android:autoSizeMaxTextSize="21sp" android:autoSizeStepGranularity="1sp"
+                    android:text="@string/author_handle" />
+                <TextView style="@style/Mathrepo.AboutText" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:text="@string/author_surname" />
+                <TextView style="@style/Mathrepo.Script" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:textSize="23sp"
+                    android:text="@string/author_first_name" />
+                <TextView style="@style/Mathrepo.AboutText" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                    android:text="@string/author_group" />
             </LinearLayout>
         </LinearLayout>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/math_text" android:layout_marginTop="24dp" android:textSize="24sp" android:textStyle="bold" android:text="@string/about_app" />
-        <TextView android:id="@+id/projectDescription"
-            style="@style/Mathrepo.AboutText"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="14dp" android:text="@string/about_project_description" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="14dp" android:orientation="horizontal">
-            <TextView style="@style/Mathrepo.AboutText" android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="@string/about_version_label" />
-            <TextView style="@style/Mathrepo.AboutText" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp"
-                android:layout_weight="1" android:text="@string/about_version" />
-        </LinearLayout>
+        <TextView style="@style/Mathrepo.AboutHeading" android:layout_marginTop="24dp"
+            android:text="@string/about_app" />
+        <TableLayout android:id="@+id/aboutTable" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <TableRow android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="0dp">
+                <TextView style="@style/Mathrepo.AboutCell" android:layout_weight="59"
+                    android:paddingEnd="14dp" android:text="@string/about_project_label" />
+                <TextView android:id="@+id/about_project_value" style="@style/Mathrepo.AboutCell" android:layout_weight="41"
+                    android:text="@string/about_project_value" />
+            </TableRow>
+            <TableRow android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="18dp">
+                <TextView style="@style/Mathrepo.AboutCell" android:layout_weight="59"
+                    android:paddingEnd="14dp" android:text="@string/about_course_label" />
+                <TextView android:id="@+id/about_course_value" style="@style/Mathrepo.AboutCell" android:layout_weight="41"
+                    android:text="@string/about_course_value" />
+            </TableRow>
+            <TableRow android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="18dp">
+                <TextView style="@style/Mathrepo.AboutCell" android:layout_weight="59"
+                    android:paddingEnd="14dp" android:text="@string/about_version_label" />
+                <TextView android:id="@+id/about_version" style="@style/Mathrepo.AboutCell" android:layout_weight="41"
+                    android:text="@string/about_version" />
+            </TableRow>
+            <TableRow android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingTop="18dp">
+                <TextView style="@style/Mathrepo.AboutCell" android:layout_weight="59"
+                    android:paddingEnd="14dp" android:text="@string/about_supervisor_label" />
+                <TextView android:id="@+id/about_supervisor_value" style="@style/Mathrepo.AboutCell" android:layout_weight="41"
+                    android:text="@string/about_supervisor_value" />
+            </TableRow>
+        </TableLayout>
     </LinearLayout>
 </ScrollView>
