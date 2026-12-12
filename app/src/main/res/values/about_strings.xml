@@ -3,10 +3,7 @@
     <string name="author_name">Пилипенко Анастасия</string>
     <string name="author_group">408ИС-23</string>
     <string name="author_avatar">Аватар автора</string>
-    <string name="about_project_label">индивидуальный проект на тему</string>
-    <string name="about_project">математический тренажёр</string>
-    <string name="about_subject_label">дисциплина</string>
-    <string name="about_subject">МДК.01.03. Разработка мобильных приложений</string>
+    <string name="about_project_description">Индивидуальный проект на тему «Математический тренажёр» по дисциплине «МДК.01.03. Разработка мобильных приложений». Проект подготовила студентка Пилипенко Анастасия, группа 408ИС-23.</string>
     <string name="about_version_label">версия приложения</string>
     <string name="about_version" translatable="false">v. 1.01</string>
     <string name="about_supervisor_label">руководитель проекта</string>

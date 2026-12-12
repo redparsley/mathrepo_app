@@ -24,33 +24,23 @@
             </LinearLayout>
         </LinearLayout>
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/math_text" android:layout_marginTop="24dp" android:textSize="24sp" android:textStyle="bold" android:text="@string/about_app" />
+        <TextView android:id="@+id/projectDescription"
+            style="@style/Mathrepo.AboutText"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:text="@string/about_project_description" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="14dp" android:orientation="horizontal">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="@string/about_project_label" android:textColor="@color/math_text" />
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp"
-                android:layout_weight="1" android:text="@string/about_project" android:textColor="@color/math_text" />
+            <TextView style="@style/Mathrepo.AboutText" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/about_version_label" />
+            <TextView style="@style/Mathrepo.AboutText" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp"
+                android:layout_weight="1" android:text="@string/about_version" />
         </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="14dp" android:orientation="horizontal">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="@string/about_subject_label" android:textColor="@color/math_text" />
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp"
-                android:layout_weight="1" android:text="@string/about_subject" android:textColor="@color/math_text" />
-        </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="14dp" android:orientation="horizontal">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="@string/about_version_label" android:textColor="@color/math_text" />
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp"
-                android:layout_weight="1" android:text="@string/about_version" android:textColor="@color/math_text" />
-        </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="14dp" android:orientation="horizontal">
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="@string/about_supervisor_label" android:textColor="@color/math_text" />
-            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp"
-                android:layout_weight="1" android:text="@string/about_supervisor" android:textColor="@color/math_text" />
+            <TextView style="@style/Mathrepo.AboutText" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/about_supervisor_label" />
+            <TextView style="@style/Mathrepo.AboutText" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp"
+                android:layout_weight="1" android:text="@string/about_supervisor" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
