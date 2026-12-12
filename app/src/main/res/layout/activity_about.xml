@@ -28,7 +28,7 @@
                 <TextView style="@style/Mathrepo.AboutText" android:layout_width="wrap_content"
                     android:layout_height="wrap_content" android:layout_marginTop="8dp"
                     android:text="@string/author_surname" />
-                <TextView style="@style/Mathrepo.Script" android:layout_width="wrap_content"
+                <TextView android:id="@+id/authorFirstName" style="@style/Mathrepo.Script" android:layout_width="wrap_content"
                     android:layout_height="wrap_content" android:textSize="23sp"
                     android:text="@string/author_first_name" />
                 <TextView style="@style/Mathrepo.AboutText" android:layout_width="wrap_content"

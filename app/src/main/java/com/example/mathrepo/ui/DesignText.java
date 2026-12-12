@@ -16,6 +16,11 @@ import com.example.mathrepo.R;
 public final class DesignText {
     private DesignText() {}
 
+    /** Sets the display face explicitly so the app's default theme cannot override it. */
+    public static void scriptFace(TextView view) {
+        view.setTypeface(ResourcesCompat.getFont(view.getContext(), R.font.great_vibes_regular));
+    }
+
     public static void apply(TextView view, @StringRes int textId) {
         SpannableString text = new SpannableString(view.getContext().getText(textId));
         Typeface script = ResourcesCompat.getFont(view.getContext(), R.font.great_vibes_regular);

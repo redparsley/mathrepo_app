@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat;
 
 import com.example.mathrepo.databinding.ActivityAboutBinding;
 import com.example.mathrepo.ui.ScreenInsets;
+import com.example.mathrepo.ui.DesignText;
 
 public final class AboutActivity extends AppCompatActivity {
     private ActivityAboutBinding binding;
@@ -18,6 +19,7 @@ public final class AboutActivity extends AppCompatActivity {
         ScreenInsets.apply(this, binding.getRoot());
         ViewCompat.setAccessibilityHeading(binding.authorHeading, true);
         ViewCompat.setAccessibilityHeading(binding.appHeading, true);
+        DesignText.scriptFace(binding.authorFirstName);
         binding.back.setOnClickListener(v -> finish());
     }
 }

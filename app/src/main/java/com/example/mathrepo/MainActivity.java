@@ -34,6 +34,8 @@ public final class MainActivity extends AppCompatActivity {
         DesignText.apply(binding.menuTitle, R.string.choose_topic);
         DesignText.apply(binding.menuSubtitle, R.string.welcome_subtitle);
         DesignText.apply(binding.quadratics, R.string.topic_quadratics);
+        DesignText.scriptFace(binding.logarithms);
+        DesignText.scriptFace(binding.comingSoon);
         boolean dark = ThemePreference.isDark(this);
         binding.themeToggle.setImageResource(dark ? R.drawable.ic_sun : R.drawable.ic_moon);
         binding.themeToggle.setContentDescription(getString(
