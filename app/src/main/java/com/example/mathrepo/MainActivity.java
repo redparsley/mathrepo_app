@@ -64,13 +64,13 @@ public final class MainActivity extends AppCompatActivity {
         int geometryHeight = tileHeight(MenuDesignScale.GEOMETRY_TILE_PX, workAreaDp, density);
         int rowGap = pixelHeight(MenuDesignScale.ROW_GAP_PX, workAreaDp, density);
 
-        binding.logarithms.setMinimumHeight(shortHeight);
-        binding.powers.setMinimumHeight(shortHeight);
-        binding.trigonometry.setMinimumHeight(shortHeight);
+        setTileHeight(binding.logarithms, shortHeight);
+        setTileHeight(binding.powers, shortHeight);
+        setTileHeight(binding.trigonometry, shortHeight);
         binding.geometryCard.setMinimumHeight(geometryHeight);
-        binding.comingSoon.setMinimumHeight(shortHeight);
+        setTileHeight(binding.comingSoon, shortHeight);
         // Sum the rounded right-side heights so the two bottom columns align exactly.
-        binding.quadratics.setMinimumHeight(geometryHeight + rowGap + shortHeight);
+        setTileHeight(binding.quadratics, geometryHeight + rowGap + shortHeight);
 
         setTopMargin(binding.firstTopicRow,
                 pixelHeight(MenuDesignScale.HEADER_GAP_PX, workAreaDp, density));
@@ -86,6 +86,12 @@ public final class MainActivity extends AppCompatActivity {
     private static int tileHeight(int designPx, float workAreaDp, float density) {
         return Math.max(Math.round(MenuDesignScale.MIN_TOUCH_HEIGHT_DP * density),
                 pixelHeight(designPx, workAreaDp, density));
+    }
+
+    private static void setTileHeight(TextView tile, int heightPx) {
+        // Both View and TextView can retain the original XML minimum.
+        tile.setMinimumHeight(heightPx);
+        tile.setMinHeight(heightPx);
     }
 
     private static void setTopMargin(View view, int marginPx) {
