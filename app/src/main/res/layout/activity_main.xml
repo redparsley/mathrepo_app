@@ -44,27 +44,32 @@
                 android:layout_weight="1" android:orientation="vertical">
 
                 <FrameLayout android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-                    <TextView
-                        android:id="@+id/geometry"
-                        style="@style/Mathrepo.MenuTile"
+                    android:layout_height="wrap_content"
+                    android:minHeight="152dp"
+                    android:background="@drawable/bg_geometry">
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/bg_geometry"
-                        android:contentDescription="@string/topic_geometry_locked"
-                        android:enabled="false"
-                        android:gravity="center"
-                        android:minHeight="152dp"
-                        android:paddingTop="38dp"
-                        android:text="@string/topic_geometry"
-                        android:textColor="@color/math_geometry_text" />
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
                         android:layout_gravity="center"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_lock"
-                        android:translationY="-12dp" />
+                        android:gravity="center"
+                        android:orientation="vertical">
+                        <ImageView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_lock" />
+                        <TextView
+                            android:id="@+id/geometry"
+                            style="@style/Mathrepo.CardText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:contentDescription="@string/topic_geometry_locked"
+                            android:enabled="false"
+                            android:gravity="center"
+                            android:text="@string/topic_geometry"
+                            android:textColor="@color/math_geometry_text" />
+                    </LinearLayout>
                 </FrameLayout>
 
                 <TextView android:id="@+id/comingSoon" style="@style/Mathrepo.MenuTile"
