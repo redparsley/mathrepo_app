@@ -12,4 +12,5 @@
     <color name="math_on_accent">#151515</color>
     <color name="math_on_correct">#101010</color>
     <color name="math_on_wrong">#FFFFFF</color>
+    <color name="math_geometry_text">#14191e</color>
 </resources>
