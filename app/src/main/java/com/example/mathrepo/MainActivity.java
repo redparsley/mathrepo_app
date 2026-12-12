@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +16,7 @@ import com.example.mathrepo.databinding.ActivityMainBinding;
 import com.example.mathrepo.model.Topic;
 import com.example.mathrepo.ui.ScreenInsets;
 import com.example.mathrepo.ui.DesignText;
+import com.example.mathrepo.ui.MenuDesignScale;
 import com.example.mathrepo.ui.ThemePreference;
 
 import java.util.List;
@@ -30,6 +32,11 @@ public final class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         ScreenInsets.apply(this, binding.getRoot());
+        binding.getRoot().addOnLayoutChangeListener((view, left, top, right, bottom,
+                oldLeft, oldTop, oldRight, oldBottom) -> {
+            int height = bottom - top;
+            if (height > 0 && height != oldBottom - oldTop) resizeMenu(height);
+        });
         ViewCompat.setAccessibilityHeading(binding.menuTitle, true);
         DesignText.apply(binding.menuTitle, R.string.choose_topic);
         DesignText.apply(binding.menuSubtitle, R.string.welcome_subtitle);
@@ -48,6 +55,45 @@ public final class MainActivity extends AppCompatActivity {
         binding.trigonometry.setEnabled(false);
         binding.quadratics.setEnabled(false);
         worker.execute(this::loadTopics);
+    }
+
+    private void resizeMenu(int viewportHeightPx) {
+        float density = getResources().getDisplayMetrics().density;
+        float workAreaDp = MenuDesignScale.workAreaHeightDp(viewportHeightPx / density);
+        int shortHeight = tileHeight(MenuDesignScale.SHORT_TILE_PX, workAreaDp, density);
+        int geometryHeight = tileHeight(MenuDesignScale.GEOMETRY_TILE_PX, workAreaDp, density);
+        int rowGap = pixelHeight(MenuDesignScale.ROW_GAP_PX, workAreaDp, density);
+
+        binding.logarithms.setMinimumHeight(shortHeight);
+        binding.powers.setMinimumHeight(shortHeight);
+        binding.trigonometry.setMinimumHeight(shortHeight);
+        binding.geometryCard.setMinimumHeight(geometryHeight);
+        binding.comingSoon.setMinimumHeight(shortHeight);
+        // Sum the rounded right-side heights so the two bottom columns align exactly.
+        binding.quadratics.setMinimumHeight(geometryHeight + rowGap + shortHeight);
+
+        setTopMargin(binding.firstTopicRow,
+                pixelHeight(MenuDesignScale.HEADER_GAP_PX, workAreaDp, density));
+        setTopMargin(binding.trigonometry, rowGap);
+        setTopMargin(binding.lowerTopicRow, rowGap);
+        setTopMargin(binding.comingSoon, rowGap);
+    }
+
+    private static int pixelHeight(int designPx, float workAreaDp, float density) {
+        return Math.round(MenuDesignScale.pxToDp(designPx, workAreaDp) * density);
+    }
+
+    private static int tileHeight(int designPx, float workAreaDp, float density) {
+        return Math.max(Math.round(MenuDesignScale.MIN_TOUCH_HEIGHT_DP * density),
+                pixelHeight(designPx, workAreaDp, density));
+    }
+
+    private static void setTopMargin(View view, int marginPx) {
+        ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+        if (params.topMargin != marginPx) {
+            params.topMargin = marginPx;
+            view.setLayoutParams(params);
+        }
     }
 
     private void loadTopics() {
