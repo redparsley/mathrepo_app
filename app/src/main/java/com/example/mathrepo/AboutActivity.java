@@ -1,6 +1,7 @@
 package com.example.mathrepo;
 
 import android.os.Bundle;
+import android.text.method.LinkMovementMethod;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.ViewCompat;
@@ -20,6 +21,7 @@ public final class AboutActivity extends AppCompatActivity {
         ViewCompat.setAccessibilityHeading(binding.authorHeading, true);
         ViewCompat.setAccessibilityHeading(binding.appHeading, true);
         DesignText.scriptFace(binding.authorFirstName);
+        binding.linkTextView.setMovementMethod(LinkMovementMethod.getInstance());
         binding.back.setOnClickListener(v -> finish());
     }
 }

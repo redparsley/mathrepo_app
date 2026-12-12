@@ -17,9 +17,15 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertSame;
 
 import android.os.SystemClock;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
+import android.text.style.URLSpan;
 import android.view.View;
+import android.widget.TextView;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -70,6 +76,19 @@ public final class TrainingFlowTest {
         try (ActivityScenario<MainActivity> menu = ActivityScenario.launch(MainActivity.class)) {
             onView(withId(R.id.about)).perform(scrollTo(), click());
             onView(withId(R.id.authorPhoto)).check(matches(isDisplayed()));
+            onView(withId(R.id.linkTextView)).check((view, error) -> {
+                if (error != null) throw error;
+                TextView link = (TextView) view;
+                assertSame(LinkMovementMethod.getInstance(), link.getMovementMethod());
+                assertEquals("@redparsley", link.getText().toString());
+                assertTrue(link.getText() instanceof Spanned);
+                Spanned text = (Spanned) link.getText();
+                URLSpan[] links = text.getSpans(0, text.length(), URLSpan.class);
+                assertEquals(1, links.length);
+                assertEquals("https://t.me/redparsley", links[0].getURL());
+                assertEquals(0, text.getSpanStart(links[0]));
+                assertEquals(text.length(), text.getSpanEnd(links[0]));
+            });
             onView(withId(R.id.about_project_value)).check(matches(withText(R.string.about_project_value)));
             onView(withId(R.id.about_course_value)).check(matches(withText(R.string.about_course_value)));
             onView(withId(R.id.about_version)).check(matches(withText(R.string.about_version)));

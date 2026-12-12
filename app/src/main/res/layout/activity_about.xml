@@ -24,7 +24,8 @@
                     android:layout_height="wrap_content" android:maxLines="1" android:textSize="21sp"
                     android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp"
                     android:autoSizeMaxTextSize="21sp" android:autoSizeStepGranularity="1sp"
-                    android:text="@string/author_handle" />
+                    android:text="@string/author_handle"
+                    android:id="@+id/linkTextView" />
                 <TextView style="@style/Mathrepo.AboutText" android:layout_width="wrap_content"
                     android:layout_height="wrap_content" android:layout_marginTop="8dp"
                     android:text="@string/author_surname" />

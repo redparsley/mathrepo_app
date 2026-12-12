@@ -1,5 +1,5 @@
 <resources>
-    <string name="author_handle" translatable="false">\@redparsley</string>
+    <string name="author_handle" translatable="false"><a href="https://t.me/redparsley">\@redparsley</a></string>
     <string name="author_surname">пилипенко</string>
     <string name="author_first_name">анастасия</string>
     <string name="author_group">408ИС-23</string>
