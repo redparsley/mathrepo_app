@@ -19,4 +19,6 @@
     <string name="return_to_topics">к выбору темы</string>
     <string name="correct_answer">Верный ответ</string>
     <string name="wrong_answer">Неверный ответ</string>
+    <string name="enable_dark_theme">Включить тёмную тему</string>
+    <string name="enable_light_theme">Включить светлую тему</string>
 </resources>

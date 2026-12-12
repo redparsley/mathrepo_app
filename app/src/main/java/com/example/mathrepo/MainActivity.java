@@ -14,6 +14,7 @@ import com.example.mathrepo.databinding.ActivityMainBinding;
 import com.example.mathrepo.model.Topic;
 import com.example.mathrepo.ui.ScreenInsets;
 import com.example.mathrepo.ui.DesignText;
+import com.example.mathrepo.ui.ThemePreference;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -31,6 +32,12 @@ public final class MainActivity extends AppCompatActivity {
         DesignText.apply(binding.menuTitle, R.string.choose_topic);
         DesignText.apply(binding.menuSubtitle, R.string.welcome_subtitle);
         DesignText.apply(binding.quadratics, R.string.topic_quadratics);
+        boolean dark = ThemePreference.isDark(this);
+        binding.themeToggle.setImageResource(dark ? R.drawable.ic_sun : R.drawable.ic_moon);
+        binding.themeToggle.setContentDescription(getString(
+                dark ? R.string.enable_light_theme : R.string.enable_dark_theme));
+        binding.themeToggle.setTooltipText(binding.themeToggle.getContentDescription());
+        binding.themeToggle.setOnClickListener(v -> ThemePreference.toggle(this));
         binding.about.setOnClickListener(v -> startActivity(new Intent(this, AboutActivity.class)));
         binding.logarithms.setEnabled(false);
         binding.powers.setEnabled(false);
