@@ -4,6 +4,23 @@
 erDiagram
     TOPICS ||--o{ QUESTIONS : содержит
     QUESTIONS ||--o{ ANSWERS : предлагает
+
+    TOPICS {
+        INTEGER id PK
+        TEXT name
+        INTEGER is_available
+    }
+    QUESTIONS {
+        INTEGER id PK
+        INTEGER topic_id FK
+        TEXT expression
+    }
+    ANSWERS {
+        INTEGER id PK
+        INTEGER question_id FK
+        TEXT text
+        INTEGER is_correct
+    }
 ```
 
 - `topics` хранит названия и доступность тем.
@@ -12,6 +29,25 @@ erDiagram
 - Сам SQL лежит в `app/src/main/assets/database/`. Отдельной копии схемы нет: приложение выполняет именно этот файл. В скриптах завершающая точка с запятой должна быть последним значимым символом строки; после него не ставим комментарии.
 - `DatabaseHelper.onConfigure()` включает проверку внешних ключей. Вызов `getReadableDatabase()` или `getWritableDatabase()` при первом открытии запускает `onCreate()`. Схема создаётся внутри транзакции.
 - Для будущего обновления используем миграцию в `onUpgrade()`, а не удаляем таблицы.
+
+## Как посмотреть данные в Android Studio
+
+1. Установить и запустить debug-сборку на эмуляторе или устройстве с Android 8.0 и новее.
+2. Открыть главное меню: при первой загрузке создаётся база mathrepo.db.
+3. Открыть **View → Tool Windows → App Inspection → Database Inspector**, выбрать процесс com.example.mathrepo и базу mathrepo.db.
+4. Открыть таблицы topics, questions и answers, либо выполнить SQL-запрос ниже. Он должен вернуть 4 темы и по 8 заданий и 32 варианта в каждой.
+
+```sql
+SELECT t.name AS topic,
+       COUNT(DISTINCT q.id) AS questions,
+       COUNT(a.id) AS choices
+FROM topics AS t
+JOIN questions AS q ON q.topic_id = t.id
+JOIN answers AS a ON a.question_id = q.id
+WHERE t.is_available = 1
+GROUP BY t.id, t.name
+ORDER BY t.id;
+```
 
 ## Формулы в версии 2
 
