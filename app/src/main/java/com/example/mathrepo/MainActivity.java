@@ -13,6 +13,7 @@ import com.example.mathrepo.database.DatabaseHelper;
 import com.example.mathrepo.databinding.ActivityMainBinding;
 import com.example.mathrepo.model.Topic;
 import com.example.mathrepo.ui.ScreenInsets;
+import com.example.mathrepo.ui.DesignText;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -27,6 +28,9 @@ public final class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         ScreenInsets.apply(this, binding.getRoot());
+        DesignText.apply(binding.menuTitle, R.string.choose_topic);
+        DesignText.apply(binding.menuSubtitle, R.string.welcome_subtitle);
+        DesignText.apply(binding.quadratics, R.string.topic_quadratics);
         binding.about.setOnClickListener(v -> startActivity(new Intent(this, AboutActivity.class)));
         binding.logarithms.setEnabled(false);
         binding.powers.setEnabled(false);

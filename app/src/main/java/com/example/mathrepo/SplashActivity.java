@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.mathrepo.databinding.ActivitySplashBinding;
 import com.example.mathrepo.ui.ScreenInsets;
+import com.example.mathrepo.ui.DesignText;
 
 public final class SplashActivity extends AppCompatActivity {
     private ActivitySplashBinding binding;
@@ -23,6 +24,7 @@ public final class SplashActivity extends AppCompatActivity {
         binding = ActivitySplashBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         ScreenInsets.apply(this, binding.getRoot());
+        DesignText.apply(binding.welcomeSubtitle, R.string.welcome_subtitle);
     }
 
     @Override protected void onStart() {

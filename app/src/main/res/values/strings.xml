@@ -1,12 +1,12 @@
 <resources>
     <string name="app_name">mathrepo</string>
     <string name="welcome_title">добро пожаловать</string>
-    <string name="welcome_subtitle">что повторим сегодня?</string>
-    <string name="choose_topic">выбери тему:</string>
+    <string name="welcome_subtitle">что <annotation font="script">повторим</annotation> сегодня?</string>
+    <string name="choose_topic">выбери <annotation font="script">тему</annotation>:</string>
     <string name="topic_logarithms">логарифмы</string>
     <string name="topic_powers">степени</string>
     <string name="topic_trigonometry">тригонометрия</string>
-    <string name="topic_quadratics">квадратные уравнения</string>
+    <string name="topic_quadratics">квадратные\n<annotation font="script">уравнения</annotation></string>
     <string name="topic_geometry">геометрия</string>
     <string name="topic_geometry_locked">геометрия, пока недоступна</string>
     <string name="topic_coming_soon">скоро…</string>

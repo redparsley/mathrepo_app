@@ -2,17 +2,17 @@
     android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:padding="@dimen/math_screen_padding" android:orientation="vertical">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        <TextView android:id="@+id/menuTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:text="@string/choose_topic" android:textColor="@color/math_text"
             android:textStyle="bold" android:textSize="22sp" android:accessibilityHeading="true"/>
-        <TextView style="@style/Mathrepo.Script" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/welcome_subtitle" android:textSize="18sp"/>
+        <TextView android:id="@+id/menuSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/welcome_subtitle" android:textColor="@color/math_text" android:textSize="18sp"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="24dp" android:orientation="horizontal">
             <TextView android:id="@+id/logarithms" style="@style/Mathrepo.MenuTile"
                     android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:minHeight="72dp" android:background="@drawable/bg_menu_tile"
-                    android:text="@string/topic_logarithms" android:enabled="true" android:fontFamily="@font/marck_script_regular" android:layout_marginEnd="16dp" />
+                    android:text="@string/topic_logarithms" android:enabled="true" android:fontFamily="@font/great_vibes_regular" android:layout_marginEnd="16dp" />
             <TextView android:id="@+id/powers" style="@style/Mathrepo.MenuTile"
                     android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:minHeight="72dp" android:background="@drawable/bg_menu_tile"
@@ -50,7 +50,7 @@
                 <TextView android:id="@+id/comingSoon" style="@style/Mathrepo.MenuTile"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:minHeight="62dp" android:background="@drawable/bg_card_disabled"
-                    android:text="@string/topic_coming_soon" android:enabled="false" android:layout_marginTop="16dp" android:fontFamily="@font/marck_script_regular" android:textColor="@color/math_text" />
+                    android:text="@string/topic_coming_soon" android:enabled="false" android:layout_marginTop="16dp" android:fontFamily="@font/great_vibes_regular" android:textColor="@color/math_text" />
             </LinearLayout>
         </LinearLayout>
         <TextView android:id="@+id/menuError" android:layout_width="match_parent" android:layout_height="wrap_content"

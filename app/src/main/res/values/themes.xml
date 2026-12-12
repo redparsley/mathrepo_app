@@ -1,5 +1,7 @@
 <resources>
     <style name="Theme.Mathrepo" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/sansation</item>
+        <item name="fontFamily">@font/sansation</item>
         <item name="colorPrimary">@color/math_accent</item>
         <item name="colorOnPrimary">@color/math_on_accent</item>
         <item name="colorSurface">@color/math_screen</item>
