@@ -1,4 +1,5 @@
 <resources>
     <dimen name="math_card_radius">24dp</dimen>
     <dimen name="math_screen_padding">20dp</dimen>
+    <dimen name="math_answer_outline">2dp</dimen>
 </resources>

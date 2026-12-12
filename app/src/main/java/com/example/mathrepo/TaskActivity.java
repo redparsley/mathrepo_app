@@ -16,6 +16,7 @@ import com.example.mathrepo.databinding.ActivityTaskBinding;
 import com.example.mathrepo.databinding.ItemAnswerBinding;
 import com.example.mathrepo.model.Answer;
 import com.example.mathrepo.model.Question;
+import com.example.mathrepo.ui.AnswerCardShape;
 import com.example.mathrepo.ui.FormulaView;
 import com.example.mathrepo.ui.ScreenInsets;
 
@@ -123,8 +124,7 @@ public final class TaskActivity extends AppCompatActivity {
             Answer answer = exercise.answers.get(i);
             boolean correct = answered && answer.isCorrect();
             boolean wrong = answered && i == selection && !answer.isCorrect();
-            row.getRoot().setBackgroundResource(correct ? R.drawable.bg_answer_correct
-                    : wrong ? R.drawable.bg_answer_wrong : R.drawable.bg_answer);
+            row.getRoot().setBackground(AnswerCardShape.create(this, correct, wrong));
             row.getRoot().setClickable(!answered);
             GradientDrawable badge = (GradientDrawable) row.letter.getBackground().mutate();
             badge.setColor(getColor(correct ? R.color.math_correct_mark
