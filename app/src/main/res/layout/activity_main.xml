@@ -9,8 +9,14 @@
                 <TextView android:id="@+id/menuTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text="@string/choose_topic" android:textColor="@color/math_text"
                     android:textStyle="bold" android:textSize="22sp"/>
-                <TextView android:id="@+id/menuSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:text="@string/welcome_subtitle" android:textColor="@color/math_text" android:textSize="18sp"/>
+
+                <TextView
+                    android:id="@+id/menuSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="25dp"
+                    android:text="@string/welcome_subtitle"
+                    android:textColor="@color/math_text"
+                    android:textSize="18sp" />
             </LinearLayout>
             <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/themeToggle"
                 android:layout_width="48dp" android:layout_height="48dp"
@@ -34,30 +40,53 @@
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:minHeight="72dp" android:background="@drawable/bg_answer"
                     android:text="@string/topic_trigonometry" android:enabled="true" android:layout_marginTop="16dp" />
-        <LinearLayout android:id="@+id/lowerTopicRow" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" android:orientation="horizontal" android:baselineAligned="false">
-            <TextView android:id="@+id/quadratics" style="@style/Mathrepo.MenuTile"
-                    android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:minHeight="230dp" android:background="@drawable/bg_menu_tile"
-                    android:text="@string/topic_quadratics" android:enabled="true" android:layout_marginEnd="16dp" />
-            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:orientation="vertical">
 
-                <FrameLayout android:id="@+id/geometryCard" android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="152dp"
-                    android:background="@drawable/bg_geometry">
+        <LinearLayout
+            android:id="@+id/lowerTopicRow"
+            android:layout_width="match_parent"
+            android:layout_height="311dp"
+            android:layout_marginTop="16dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/quadratics"
+                style="@style/Mathrepo.MenuTile"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="16dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_menu_tile"
+                android:enabled="true"
+                android:minHeight="300dp"
+                android:text="@string/topic_quadratics" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:id="@+id/geometryCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="233dp"
+                    android:background="@drawable/bg_geometry"
+                    android:minHeight="180dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:gravity="center"
                         android:orientation="vertical">
+
                         <ImageView
                             android:layout_width="26dp"
                             android:layout_height="26dp"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_lock" />
+
                         <TextView
                             android:id="@+id/geometry"
                             style="@style/Mathrepo.CardText"
@@ -72,10 +101,18 @@
                     </LinearLayout>
                 </FrameLayout>
 
-                <TextView android:id="@+id/comingSoon" style="@style/Mathrepo.MenuTile"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:minHeight="62dp" android:background="@drawable/bg_card_disabled"
-                    android:text="@string/topic_coming_soon" android:enabled="false" android:layout_marginTop="16dp" android:fontFamily="@font/great_vibes_regular" android:textColor="@color/math_text" />
+                <TextView
+                    android:id="@+id/comingSoon"
+                    style="@style/Mathrepo.MenuTile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_card_disabled"
+                    android:enabled="false"
+                    android:fontFamily="@font/great_vibes_regular"
+                    android:minHeight="120dp"
+                    android:text="@string/topic_coming_soon"
+                    android:textColor="@color/math_text" />
             </LinearLayout>
         </LinearLayout>
         <TextView android:id="@+id/menuError" android:layout_width="match_parent" android:layout_height="wrap_content"
