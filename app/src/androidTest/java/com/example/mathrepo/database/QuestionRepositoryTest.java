@@ -39,7 +39,7 @@ public class QuestionRepositoryTest {
                 List<Question> bank = repository.getQuestionsByTopic(topic.getId());
                 if (topic.isAvailable()) {
                     availableTopics++;
-                    assertFalse(bank.isEmpty());
+                    assertEquals(8, bank.size());
                 } else {
                     assertTrue(bank.isEmpty());
                 }
@@ -58,7 +58,7 @@ public class QuestionRepositoryTest {
                 }
             }
             assertEquals(4, availableTopics);
-            assertEquals(12, questions);
+            assertEquals(32, questions);
             assertNotNull(repository.getQuestionById(1));
             assertEquals("\\log_{5}(20 - x) = 2", repository.getQuestionById(1).getExpression());
             assertEquals("\\text{решений нет}", repository.getAnswersByQuestion(1).get(0).getText());
