@@ -22,6 +22,7 @@ public final class AboutActivity extends AppCompatActivity {
         ViewCompat.setAccessibilityHeading(binding.appHeading, true);
         DesignText.scriptFace(binding.authorFirstName);
         binding.linkTextView.setMovementMethod(LinkMovementMethod.getInstance());
+        binding.aboutVersion.setText(getString(R.string.about_version_format, BuildConfig.VERSION_NAME));
         binding.back.setOnClickListener(v -> finish());
     }
 }

@@ -91,7 +91,18 @@ public final class TrainingFlowTest {
             });
             onView(withId(R.id.about_project_value)).check(matches(withText(R.string.about_project_value)));
             onView(withId(R.id.about_course_value)).check(matches(withText(R.string.about_course_value)));
-            onView(withId(R.id.about_version)).check(matches(withText(R.string.about_version)));
+            menu.onActivity(activity -> {
+                try {
+                    String installedVersion = activity.getPackageManager()
+                            .getPackageInfo(activity.getPackageName(), 0).versionName;
+                    assertEquals(BuildConfig.VERSION_NAME, installedVersion);
+                } catch (android.content.pm.PackageManager.NameNotFoundException error) {
+                    throw new AssertionError(error);
+                }
+            });
+            onView(withId(R.id.about_version)).check(matches(withText(
+                    InstrumentationRegistry.getInstrumentation().getTargetContext()
+                            .getString(R.string.about_version_format, BuildConfig.VERSION_NAME))));
             onView(withId(R.id.about_supervisor_value)).check(matches(withText(R.string.about_supervisor_value)));
             onView(withId(R.id.back)).perform(scrollTo(), click());
             onView(withId(R.id.logarithms)).check(matches(isDisplayed()));
