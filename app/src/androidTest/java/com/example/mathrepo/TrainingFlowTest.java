@@ -1,0 +1,109 @@
+package com.example.mathrepo;
+
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.scrollTo;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.Visibility.GONE;
+import static androidx.test.espresso.matcher.ViewMatchers.Visibility.INVISIBLE;
+import static androidx.test.espresso.matcher.ViewMatchers.Visibility.VISIBLE;
+import static androidx.test.espresso.matcher.ViewMatchers.isClickable;
+import static androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
+import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.not;
+import static org.junit.Assert.assertTrue;
+
+import android.os.SystemClock;
+import android.view.View;
+
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import java.util.concurrent.atomic.AtomicBoolean;
+
+@RunWith(AndroidJUnit4.class)
+public final class TrainingFlowTest {
+    @Test
+    public void everyAvailableTopicFinishesAndLockedCardsStayDisabled() {
+        try (ActivityScenario<MainActivity> menu = ActivityScenario.launch(MainActivity.class)) {
+            awaitTopics(menu);
+            onView(withId(R.id.geometry)).check(matches(not(isEnabled())));
+            onView(withId(R.id.comingSoon)).check(matches(not(isEnabled())));
+            int[] topics = {R.id.logarithms, R.id.powers, R.id.trigonometry, R.id.quadratics};
+            for (int tile : topics) {
+                onView(withId(tile)).perform(scrollTo(), click());
+                for (int number = 1; number <= 8; number++) {
+                    awaitQuestion(number);
+                    onView(withId(R.id.next)).check(matches(withEffectiveVisibility(GONE)));
+                    onView(withId(R.id.answer1)).check(matches(isClickable()));
+                    onView(allOf(withId(R.id.mark), isDescendantOfA(withId(R.id.answer1))))
+                            .check(matches(withEffectiveVisibility(INVISIBLE)));
+                    onView(withId(R.id.answer1)).perform(scrollTo(), click());
+                    onView(withId(R.id.answer2)).check(matches(not(isClickable())));
+                    if (tile == R.id.logarithms && number == 1) {
+                        onView(allOf(withId(R.id.mark), isDescendantOfA(withId(R.id.answer1))))
+                                .check(matches(withEffectiveVisibility(VISIBLE)));
+                        onView(allOf(withId(R.id.mark), isDescendantOfA(withId(R.id.answer3))))
+                                .check(matches(withEffectiveVisibility(VISIBLE)));
+                    }
+                    onView(withId(R.id.next))
+                            .check(matches(withText(number == 8 ? R.string.return_to_topics
+                                    : R.string.next_question)))
+                            .perform(scrollTo(), click());
+                }
+                onView(withId(R.id.logarithms)).check(matches(isDisplayed()));
+            }
+        }
+    }
+
+    @Test
+    public void aboutDisplaysCreditsAndGoesBackToMenu() {
+        try (ActivityScenario<MainActivity> menu = ActivityScenario.launch(MainActivity.class)) {
+            onView(withId(R.id.about)).perform(scrollTo(), click());
+            onView(withId(R.id.projectDescription))
+                    .check(matches(withText(R.string.about_project_description)));
+            onView(withId(R.id.back)).perform(scrollTo(), click());
+            onView(withId(R.id.logarithms)).check(matches(isDisplayed()));
+        }
+    }
+
+    private static void awaitQuestion(int number) {
+        String label = InstrumentationRegistry.getInstrumentation().getTargetContext()
+                .getString(R.string.question_number, number);
+        long deadline = SystemClock.uptimeMillis() + 7000;
+        AssertionError last = null;
+        while (SystemClock.uptimeMillis() < deadline) {
+            try {
+                onView(withId(R.id.questionNumber)).check(matches(withText(label)));
+                onView(withId(R.id.questionContent)).check(matches(withEffectiveVisibility(VISIBLE)));
+                return;
+            } catch (AssertionError pending) {
+                last = pending;
+                SystemClock.sleep(120);
+            }
+        }
+        throw new AssertionError("Exercise did not load: " + number, last);
+    }
+
+    private static void awaitTopics(ActivityScenario<MainActivity> menu) {
+        AtomicBoolean ready = new AtomicBoolean();
+        long deadline = SystemClock.uptimeMillis() + 7000;
+        do {
+            menu.onActivity(activity -> {
+                View tile = activity.findViewById(R.id.logarithms);
+                ready.set(tile.isEnabled() && tile.isClickable());
+            });
+            if (!ready.get()) SystemClock.sleep(100);
+        } while (!ready.get() && SystemClock.uptimeMillis() < deadline);
+        assertTrue("Topic menu did not load", ready.get());
+    }
+}
