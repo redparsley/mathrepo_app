@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
 
 import com.example.mathrepo.data.QuestionRepository;
 import com.example.mathrepo.database.DatabaseHelper;
@@ -29,6 +30,7 @@ public final class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         ScreenInsets.apply(this, binding.getRoot());
+        ViewCompat.setAccessibilityHeading(binding.menuTitle, true);
         DesignText.apply(binding.menuTitle, R.string.choose_topic);
         DesignText.apply(binding.menuSubtitle, R.string.welcome_subtitle);
         DesignText.apply(binding.quadratics, R.string.topic_quadratics);

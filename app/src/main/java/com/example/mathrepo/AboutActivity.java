@@ -3,6 +3,7 @@ package com.example.mathrepo;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
 
 import com.example.mathrepo.databinding.ActivityAboutBinding;
 import com.example.mathrepo.ui.ScreenInsets;
@@ -15,6 +16,8 @@ public final class AboutActivity extends AppCompatActivity {
         binding = ActivityAboutBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         ScreenInsets.apply(this, binding.getRoot());
+        ViewCompat.setAccessibilityHeading(binding.authorHeading, true);
+        ViewCompat.setAccessibilityHeading(binding.appHeading, true);
         binding.back.setOnClickListener(v -> finish());
     }
 }

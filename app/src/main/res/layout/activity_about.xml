@@ -11,7 +11,7 @@
             android:minHeight="48dp" android:text="@string/back" android:textColor="@color/math_text"
             app:icon="@drawable/ic_back" app:iconTint="@color/math_text" app:iconSize="24dp"
             app:iconPadding="0dp" />
-        <TextView style="@style/Mathrepo.AboutHeading" android:layout_marginTop="12dp"
+        <TextView android:id="@+id/authorHeading" style="@style/Mathrepo.AboutHeading" android:layout_marginTop="12dp"
             android:text="@string/about_author" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" android:orientation="horizontal" android:baselineAligned="false">
@@ -36,7 +36,7 @@
                     android:text="@string/author_group" />
             </LinearLayout>
         </LinearLayout>
-        <TextView style="@style/Mathrepo.AboutHeading" android:layout_marginTop="24dp"
+        <TextView android:id="@+id/appHeading" style="@style/Mathrepo.AboutHeading" android:layout_marginTop="24dp"
             android:text="@string/about_app" />
         <TableLayout android:id="@+id/aboutTable" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="12dp">
